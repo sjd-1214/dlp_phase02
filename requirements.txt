@@ -1,7 +1,16 @@
-streamlit==1.40.2
-pandas==2.2.3
-numpy==1.26.4
-scikit-learn==1.5.2
-joblib==1.4.2
-torch==2.5.1
-transformers==4.46.3
+# CPU-only Torch. The default PyPI wheel bundles CUDA (~2.5 GB installed) and will
+# exhaust Streamlit Community Cloud's resource limit; this index serves ~200 MB builds.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.40,<2
+torch>=2.2,<2.6
+transformers>=4.46,<5
+
+# These three MUST stay compatible with the versions that pickled emotion_model_*.joblib,
+# or joblib.load raises on an incompatible pickle. Pickled with scikit-learn 1.9.1,
+# joblib 1.6.0, numpy 2.5.4.
+scikit-learn>=1.9,<1.10
+joblib>=1.6,<2
+numpy>=2.0,<3
+
+pandas>=2.2,<4
