@@ -1,5 +1,7 @@
 # Urdu Podcast Emotion Analyser — Task 5
 
+**Live app: https://emotionx.streamlit.app/**
+
 Streamlit app that predicts a 12-class emotion for every clip of a transcribed Urdu
 podcast episode, and shows how emotion moves across the episode.
 
@@ -73,8 +75,10 @@ streamlit run app.py
 4. First boot takes 3–5 minutes while Torch and the encoder download. Later visits are
    fast: `@st.cache_resource` keeps the encoder in memory for the container's lifetime.
 
-Put the resulting public URL in the report, with a screenshot of it analysing an
-episode that was **not** used for training.
+Deployed at **https://emotionx.streamlit.app/**.
+
+The report cites this URL; include a screenshot of it analysing an episode that was
+**not** used for training.
 
 ## Honest limitations
 
