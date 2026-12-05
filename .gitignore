@@ -1,0 +1,6 @@
+# never commit project data - course handout section 3
+*.csv
+!model_meta.json
+test_episode*.csv
+__pycache__/
+.venv/

@@ -1,0 +1,50 @@
+{
+  "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "encoder_params_m": 118,
+  "pooling": "mean",
+  "max_len": 128,
+  "classes": [
+    "anger",
+    "contempt",
+    "disgust",
+    "excited",
+    "fear",
+    "happy",
+    "hopeful",
+    "neutral",
+    "sad",
+    "sarcastic",
+    "surprise",
+    "sympathetic"
+  ],
+  "n_train_clips": 47827,
+  "n_train_episodes": 296,
+  "models": {
+    "balanced": {
+      "file": "emotion_model_balanced.joblib",
+      "class_weight": "balanced",
+      "description": "Maximises UAR: finds rare emotions, but over-predicts them.",
+      "held_out_macro_f1": 0.1331,
+      "held_out_uar": 0.2138,
+      "held_out_accuracy": 0.163,
+      "predicted_neutral_share": 0.08,
+      "size_kb": 382
+    },
+    "unweighted": {
+      "file": "emotion_model_unweighted.joblib",
+      "class_weight": "None",
+      "description": "Maximises accuracy: realistic class mix, misses most rare emotions.",
+      "held_out_macro_f1": 0.1026,
+      "held_out_uar": 0.1037,
+      "held_out_accuracy": 0.6144,
+      "predicted_neutral_share": 0.964,
+      "size_kb": 382
+    }
+  },
+  "majority_floor": {
+    "macro_f1": 0.0634,
+    "uar": 0.0833,
+    "accuracy": 0.6137
+  },
+  "true_neutral_share": 0.614
+}
